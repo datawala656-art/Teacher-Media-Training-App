@@ -1,0 +1,14 @@
+{
+  "name": "TAKMIL Teacher Picture Training",
+  "short_name": "TAKMIL Guide",
+  "lang": "ur",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3F5FB",
+  "theme_color": "#1B2A6B",
+  "icons": [
+    { "src": "/media/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/media/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
