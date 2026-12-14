@@ -8,10 +8,19 @@ const csvCell = s => '"' + String(s ?? '').replace(/"/g, '""') + '"';
 const download = (name, rows) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(csvCell).join(',')).join('\n')], {type: 'text/csv'})); a.download = name; a.click(); };
 
 function login(err) {
-  $app.innerHTML = `<div class="card" style="max-width:420px;margin:30px auto"><h2 class="lt">Coordinator login</h2><label>Admin password</label>
-  <input id="pw" type="password" autocomplete="current-password">${err ? '<div class="err">Wrong password.</div>' : ''}<button id="go">Login</button></div>`;
-  const go = async () => { pw = document.getElementById('pw').value; try { await call({action: 'list'}); sessionStorage.setItem('tk_admin', pw); load(); } catch (e) { login(true); } };
-  document.getElementById('go').onclick = go; document.getElementById('pw').onkeydown = e => e.key === 'Enter' && go();
+  $app.innerHTML = `<div class="card" style="max-width:420px;margin:30px auto"><h2 class="lt">Coordinator login</h2><label for="pw">Admin password</label>
+  <input id="pw" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Type or paste the password" style="font-size:20px;letter-spacing:1px">
+  <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input id="sh" type="checkbox" style="width:auto;margin:0"> Show password</label>
+  ${err ? `<div class="err">${err === true ? 'Wrong password. Check the text above (tick "Show password").' : err}</div>` : ''}<button id="go">Login</button></div>`;
+  const f = document.getElementById('pw');
+  document.getElementById('sh').onchange = e => { f.type = e.target.checked ? 'text' : 'password'; f.focus(); };
+  // accept Arabic-Indic / Urdu digits and strip spaces
+  const clean = v => v.replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0) - 0x660).replace(/[\u06F0-\u06F9]/g, d => d.charCodeAt(0) - 0x6F0).trim();
+  const go = async () => { pw = clean(f.value); if (!pw) return login('Please type the password first.');
+    try { const r = await fetch('/api/admin', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({password: pw, action: 'list'})});
+      if (r.status === 401) return login(true); if (!r.ok) return login('Server error (' + r.status + '). Try again in a minute.');
+      sessionStorage.setItem('tk_admin', pw); load(); } catch (e) { login('No internet connection.'); } };
+  document.getElementById('go').onclick = go; f.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }); f.focus();
 }
 async function load() {
   $app.innerHTML = 'Loading...';
