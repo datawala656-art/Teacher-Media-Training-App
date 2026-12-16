@@ -8,8 +8,8 @@ module.exports = async (req, res) => {
     if (req.method === 'POST') {
       const b = L.body(req);
       for (const id of Object.keys(b.watched || {})) if (b.watched[id] && L.LESSON_IDS.includes(id)) u.watched = { ...u.watched, [id]: true };
-      if (Number.isInteger(b.quizScore) && b.quizScore >= 0 && b.quizScore <= L.QUIZ_LEN) u.quizScore = Math.max(u.quizScore ?? 0, b.quizScore);
-      if (!u.completed && b.completed && L.LESSON_IDS.every(i => u.watched?.[i]) && (u.quizScore ?? 0) >= L.PASS_MARK) { u.completed = true; u.completedAt = Date.now(); }
+      for (const k of L.QK) { const v = b.quizzes?.[k]; if (Number.isInteger(v) && v >= 0 && v <= L.QUIZ_LEN) u.quizzes = { ...u.quizzes, [k]: Math.max(u.quizzes?.[k] ?? 0, v) }; }
+      if (!u.completed && b.completed && L.LESSON_IDS.every(i => u.watched?.[i]) && L.QK.every(k => L.quizOf(u, k) === 'Passed')) { u.completed = true; u.completedAt = Date.now(); }
       u.lastActive = Date.now(); await L.write(t.k, u);
     }
     L.send(res, 200, L.pub(u));

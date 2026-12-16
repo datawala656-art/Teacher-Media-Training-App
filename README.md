@@ -4,7 +4,7 @@ Urdu + English app. 14 sabaq (video, key points, wrong/right photos), 7 sawal ka
 Koi Firebase nahi: login aur data Vercel par hi (Vercel Functions + Vercel Blob) save hota hai.
 
 ## Kaise chalta hai
-- **Teacher login:** Teacher ID (phone number) + PIN. Yeh coordinator dashboard (`/admin`) se banai jati hain.
+- **Login:** Username + password (sab ke liye ek hi password ho sakta hai). Users `/admin` se bulk upload hote hain: CSV mein 3 columns `name, role, username`.
 - **Coordinator dashboard:** `/admin`, ek admin password (Vercel Environment Variable `ADMIN_PASSWORD`).
   Wahan teachers add/import (CSV) hote hain, progress dikhta hai, PIN reset aur CSV download hota hai.
 - **Offline:** Home screen par "Download for offline use" dabayen. Videos aur photos phone mein save ho jati hain.
@@ -17,9 +17,9 @@ Environment Variables: `ADMIN_PASSWORD`, `TOKEN_SECRET` (lambi random string), `
 
 ## Teachers ko kaise dein
 1. `/admin` kholein, admin password se login.
-2. "Add teacher" ya CSV import: `id,name,school,coordinator,pin` (pin khali ho to khud ban jata hai).
-   Coordinator aur teacher ke naam English mein likhein.
-3. Jo ID aur PIN ka table dikhe usay "Download credentials CSV" se save kar ke teachers ko bhejein.
+2. "Bulk upload users": CSV (name, role, username) paste ya file chunein, password box mein sab ka password likhein, Upload dabayen.
+   Role: Teacher, Coordinator ya Regional Coordinator. Naam English mein likhein.
+3. Dashboard mein charts, role-wise progress, lesson-wise watch count, aur har user ki detail (kon se sabaq dekhe, quiz diya ya nahi) dikhti hai.
 4. Teachers ko app ka link bhejein. Chrome menu > **Add to Home screen** se app install ho jati hai.
 
 ## Content badalna

@@ -47,6 +47,10 @@ const pub = u => { const { pinHash, salt, ...rest } = u; return rest; };
 const body = req => { try { return typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {}); } catch (e) { return {}; } };
 const send = (res, code, obj) => { res.setHeader('Cache-Control', 'no-store'); res.status(code).json(obj); };
 const clean = (s, n = 100) => String(s ?? '').trim().slice(0, n);
+const roleOf = r => { r = String(r || '').toLowerCase(); return r.includes('region') ? 'Regional Coordinator' : r.includes('coord') ? 'Coordinator' : 'Teacher'; };
+const QK = ['general', 'pictures'];
+const quizOf = (u, k) => { const s = u.quizzes?.[k]; return s == null ? 'Not taken' : s >= PASS_MARK ? 'Passed' : 'Failed'; };
+const quizAll = u => QK.every(k => quizOf(u, k) === 'Passed') ? 'Passed' : QK.every(k => quizOf(u, k) === 'Not taken') ? 'Not taken' : 'Partial';
 const statusOf = u => u.completed ? 'Completed' : Object.keys(u.watched || {}).length ? 'In progress' : 'Not started';
 
-module.exports = { LESSON_IDS, PASS_MARK, QUIZ_LEN, norm, keyOf, hashPin, same, sign, verify, read, write, remove, all, pub, body, send, clean, statusOf, crypto };
+module.exports = { LESSON_IDS, PASS_MARK, QUIZ_LEN, norm, keyOf, hashPin, same, sign, verify, roleOf, quizOf, quizAll, QK, read, write, remove, all, pub, body, send, clean, statusOf, crypto };

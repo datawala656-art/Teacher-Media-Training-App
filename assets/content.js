@@ -51,7 +51,7 @@ export const SECTIONS = [
   {title:t('سات اقسام کی تصاویر','The 7 picture types'), sub:t('ہر قسم کی تصویر کیسے لینی ہے','How to take each type of picture'), ids:['pic1','pic2','pic3','pic4','pic5','pic6','pic7']}
 ];
 export const ALL_IDS = SECTIONS.flatMap(s => s.ids);
-export const QUIZ = [
+const GENERAL = [
   {q:t('موبائل کیسے پکڑنا ہے؟','How should the phone be held?'), o:[t('کھڑا (پورٹریٹ)','Upright (portrait)'),t('آڑا (لینڈ اسکیپ)','Sideways (landscape)'),t('الٹا','Upside down')], a:1},
   {q:t('بینر کہاں ہونا چاہیے؟','Where should the banner be?'), o:[t('بچوں کے پیچھے، پورا نظر آئے','Behind the children, fully visible'),t('ہاتھ میں پکڑا ہو','In their hands'),t('بینر کی ضرورت نہیں','No banner needed')], a:0},
   {q:t('بچوں کا رخ کس طرف ہو؟','Which way should the children face?'), o:[t('بینر کی طرف','Toward the banner'),t('کیمرے کی طرف','Toward the camera'),t('دیوار کی طرف','Toward the wall')], a:1},
@@ -60,4 +60,18 @@ export const QUIZ = [
   {q:t('تصویر بھیجنے سے پہلے کیا کرنا ہے؟','What should you do before sending a picture?'), o:[t('اسے کاٹ کر (crop) چھوٹا کرنا','Crop it smaller'),t('فلٹر لگانا','Add a filter'),t('اصل تصویر ہی بھیجنا','Send the original picture')], a:2},
   {q:t('اگر تصویر دھندلی یا اندھیری ہو تو؟','If the picture is blurry or dark?'), o:[t('وہی بھیج دیں','Send it anyway'),t('دوبارہ تصویر لیں','Take it again'),t('ایڈیٹ کر کے روشن کریں','Brighten it by editing')], a:1}
 ];
+const PICTURES = [
+  {q:t('اسکول اسٹوڈنٹس کی تصویر میں کیا نظر آنا چاہیے؟','What must be visible in the School Students picture?'), o:[t('صرف استاد','Only the teacher'),t('پوری کلاس تین قطاروں میں اور بینر','The whole class in three rows, and the banner'),t('صرف فرش','Only the floor')], a:1},
+  {q:t('بکس ڈسٹری بیوشن میں کتاب کیسے پکڑنی ہے؟','How should the book be held in a Books Distribution picture?'), o:[t('گود میں کھلی ہوئی','Open on the lap'),t('پیٹھ کے پیچھے','Behind the back'),t('سرورق کیمرے کی طرف، سینے کے برابر','Cover facing the camera, at chest level')], a:2},
+  {q:t('اسٹیشنری ڈسٹری بیوشن میں سامان کہاں ہو؟','Where should the items be in a Stationary Distribution picture?'), o:[t('بیگ کے اندر','Inside the bag'),t('ہاتھ میں سینے کے برابر اوپر','Held up at chest level'),t('زمین پر','On the floor')], a:1},
+  {q:t('اسیسمنٹ کی تصویر کہاں سے لیں؟','Where should an Assessment picture be taken from?'), o:[t('کلاس کے سامنے سے، بچے لکھتے ہوئے نظر آئیں','From the front, with children seen writing'),t('بچوں کے پیچھے سے','From behind the children'),t('کمرے کے باہر سے','From outside the room')], a:0},
+  {q:t('ٹیکنالوجی کی تصویر میں کیا دکھانا ہے؟','What must the Technology Usage picture show?'), o:[t('صرف دیوار','Only the wall'),t('صرف پروجیکٹر','Only the projector'),t('اسکرین یا ڈیوائس کا استعمال اور بچے','The screen or device in use, and the children')], a:2},
+  {q:t('سرٹیفکیٹ کی تصویر میں سرٹیفکیٹ کہاں ہو؟','Where should the certificate be in a Certificate Distribution picture?'), o:[t('چہرے کے سامنے','In front of the face'),t('سینے کے برابر، چہرہ کھلا','At chest level, face clear'),t('جیب میں','In the pocket')], a:1},
+  {q:t('دوسری سرگرمیوں کی تصویر میں کیا ہونا چاہیے؟','What should an Other Activities picture have?'), o:[t('بچے اپنا کام دکھا رہے ہوں اور بینر نظر آئے','Children showing their work, with the banner visible'),t('بینر آدھا چھپا ہوا','The banner half hidden'),t('صرف کمرہ','Only the room')], a:0}
+];
+export const QUIZZES = {
+  general: {title:t('کوئز 1: کیمرہ اور بنیادی تربیت','Quiz 1: Camera and basic training'), qs: GENERAL},
+  pictures: {title:t('کوئز 2: تصاویر کی اقسام','Quiz 2: The 7 picture types'), qs: PICTURES}
+};
+export const GEN_IDS = SECTIONS[0].ids.concat(SECTIONS[1].ids), PIC_IDS = SECTIONS[2].ids;
 export const PASS_MARK = 5;
