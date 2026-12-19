@@ -163,6 +163,12 @@ function lesson(id) {
   document.getElementById('b').onclick = () => go('home');
   const v = document.getElementById('v'), ok = document.getElementById('ok');
   const mark = () => { if (done(id)) return; change(() => { me.watched = {...me.watched, [id]: true}; }); ok.disabled = false; ok.innerHTML = B(UI.isDone); };
+  // No skipping ahead until the lesson has been watched once: rewind and pause are allowed.
+  const free = done(id); let maxT = 0;
+  v.setAttribute('controlsList', 'nodownload noplaybackrate'); v.disablePictureInPicture = true;
+  v.addEventListener('timeupdate', () => { if (free) return; if (v.currentTime > maxT + 1.5) v.currentTime = maxT; else maxT = Math.max(maxT, v.currentTime); });
+  v.addEventListener('seeking', () => { if (!free && v.currentTime > maxT + 1.5) v.currentTime = maxT; });
+  v.addEventListener('ratechange', () => { if (!free && v.playbackRate !== 1) v.playbackRate = 1; });
   v.addEventListener('timeupdate', () => { if (v.duration && v.currentTime / v.duration > 0.9) mark(); });
   v.addEventListener('ended', mark);
   ok.onclick = () => { if (done(id)) next ? go('lesson', next) : go('home'); };
